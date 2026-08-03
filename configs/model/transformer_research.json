@@ -1,0 +1,1 @@
+{"model":{"name":"transformer_jepa","latent_dim":256,"action_dim":2},"dynamics":{"kind":"transformer","hidden_dim":512,"action_embedding_dim":64,"model_width":512,"num_layers":8,"num_heads":8,"feedforward_multiplier":4,"dropout":0.1,"max_horizon":64}}

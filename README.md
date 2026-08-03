@@ -1,151 +1,184 @@
-# CSCI-GA 2572 Final Project
+# Action-JEPA
 
-## Overview
+[![CI](https://github.com/haoranli623/Action-JEPA-Action-Conditioned-Latent-World-Models/actions/workflows/ci.yml/badge.svg)](https://github.com/haoranli623/Action-JEPA-Action-Conditioned-Latent-World-Models/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.1%2B-EE4C2C?logo=pytorch&logoColor=white)
+![Status](https://img.shields.io/badge/status-research%20prototype-6f42c1)
 
-In this project, you will train a JEPA world model on a set of pre-collected trajectories from a toy environment involving an agent in two rooms.
+**Action-Conditioned Joint-Embedding Predictive World Models for long-horizon
+prediction, OOD generalization, representation probing, and latent-space
+control.**
 
+Action-JEPA is a reproducible PyTorch research framework for learning visual
+dynamics entirely in latent space. It combines deterministic environment and
+data generation, MLP/GRU/causal-Transformer dynamics, EMA target encoders,
+VICReg-style anti-collapse objectives, frozen representation probes, structured
+evaluation, and random-shooting/CEM model-predictive control.
 
-### JEPA
+The repository also demonstrates an important negative result: low latent
+prediction loss is not sufficient for planning when action-conditioned
+candidate ranking is weak. That failure is captured by explicit outcome gates
+rather than hidden behind post-hoc MPC tuning.
 
-Joint embedding prediction architecture (JEPA) is an energy based architecture for self supervised learning first proposed by [LeCun (2022)](https://openreview.net/pdf?id=BZ5a1r-kVsf). Essentially, it works by asking the model to predict its own representations of future observations.
+<p align="center">
+  <img src="assets/two_rooms.png" width="620" alt="Two-room Action-JEPA environment layouts">
+</p>
 
-More formally, in the context of this problem, given an *agent trajectory* $\tau$, *i.e.* an observation-action sequence $\tau = (o_0, u_0, o_1, u_1, \ldots, o_{N-1}, u_{N-1}, o_N)$ , we specify a recurrent JEPA architecture as:
+## Highlights
 
-$$
-\begin{align}
-\text{Encoder}:   &\tilde{s}\_0 = s\_0 = \text{Enc}\_\theta(o_0) \\
-\text{Predictor}: &\tilde{s}\_n = \text{Pred}\_\phi(\tilde{s}\_{n-1}, u\_{n-1})
-\end{align}
-$$
+- **JEPA-native objective:** future observations are encoded into stop-gradient
+  latent targets; the main model never reconstructs pixels.
+- **Three dynamics families:** action-conditioned/agnostic MLPs, recurrent GRU,
+  and fused-token causal Transformers through one rollout interface.
+- **Safe target lifecycle:** frozen EMA target encoder, explicit buffer policy,
+  scheduled momentum, and optimizer exclusion tests.
+- **Deterministic simulator:** continuous two-room geometry, swept-disk collision
+  detection, doorway traversal, semantic rendering, and seeded layouts.
+- **Research data system:** eight ID/OOD/planning splits, compressed NPZ shards,
+  lazy loading, deterministic windows, balanced sampling, and trajectory-level
+  geometric augmentation.
+- **Evaluation stack:** multi-horizon latent metrics, action perturbation tests,
+  online/target/recurrent/teacher-forced feature sources, coordinate and
+  collision probes, OOD evaluation, latency, and aggregation.
+- **Planning stack:** random shooting, collision-aware CEM, warm starts,
+  receding-horizon execution, oracle controls, candidate-ranking diagnostics,
+  and conservative-policy gates.
+- **Reproducibility:** typed resolved configs, deterministic IDs, manifest and
+  checkpoint checksums, JSON/JSONL/CSV artifacts, checkpoint resume, and local
+  operation without mandatory experiment trackers.
+- **98 CPU-focused tests** covering geometry, data alignment, augmentation,
+  causality, EMA, objectives, resume, probes, aggregation, and MPC semantics.
 
-Where $\tilde{s}_n$ is the predicted state at time index $n$, and $s_n$ is the encoder output at time index $n$.
+## Architecture
 
-The architecture may also be teacher-forcing (non-recurrent):
-
-$$
-\begin{align}
-\text{Encoder}:   &s\_n = \text{Enc}\_\theta(o_n) \\
-\text{Predictor}: &\tilde{s}\_n = \text{Pred}\_\phi(s\_{n-1}, u\_{n-1})
-\end{align}
-$$
-
-The JEPA training objective would be to minimize the energy for the observation-action sequence $\tau$, given to us by the sum of the distance between predicted states $\tilde{s}\_n$ and the target states $s'\_n$, where:
-
-$$
-\begin{align}
-\text{Target Encoder}: &s'\_n = \text{Enc}\_{\psi}(o_n) \\
-\text{System energy}:  &F(\tau) = \sum\_{n=1}^{N}D(\tilde{s}\_n, s'\_n)
-\end{align}
-$$
-
-Where the Target Encoder $\text{Enc}\_\psi$ may be identical to Encoder $\text{Enc}\_\theta$ ([VicReg](https://arxiv.org/pdf/2105.04906), [Barlow Twins](https://arxiv.org/pdf/2103.03230)), or not ([BYOL](https://arxiv.org/pdf/2006.07733))
-
-$D(\tilde{s}\_n, s'\_n)$ is some "distance" function. However, minimizing the energy naively is problematic because it can lead to representation collapse (why?). There are techniques (such as ones mentioned above) to prevent this collapse by adding regularisers, contrastive samples, or specific architectural choices. Feel free to experiment.
-
-Here's a diagram illustrating a recurrent JEPA for 4 timesteps:
-
-![Alt Text](assets/hjepa.png)
-
-
-### Environment and data set
-
-The dataset consists of random trajectories collected from a toy environment consisting of an agent (dot) in two rooms separated by a wall. There's a door in a wall.  The agent cannot travel through the border wall or middle wall (except through the door). Different trajectories may have different wall and door positions. Thus your JEPA model needs to be able to perceive and distinguish environment layouts. Two training trajectories with different layouts are depicted below.
-
-<img src="assets/two_rooms.png" alt="Alt Text" width="500"/>
-
-
-### Task
-
-Your task is to implement and train a JEPA architecture on a dataset of 2.5M frames of exploratory trajectories (see images above). Then, your model will be evaluated based on how well the predicted representations will capture the true $(x, y)$ coordinate of the agent we'll call $(y\_1,y\_2)$. 
-
-Here are the constraints:
-* It has to be a JEPA architecture - namely you have to train it by minimizing the distance between predictions and targets in the *representation space*, while preventing collapse.
-* You can try various methods of preventing collapse, **except** image reconstruction. That is - you cannot reconstruct target images as a part of your objective, such as in the case of [MAE](https://arxiv.org/pdf/2111.06377).
-* You have to rely only on the provided data in folder `/scratch/DL24FA/train`. However you are allowed to apply image augmentation.
-
-**Failing to meet the above constraints will result in deducted points or even zero points**
-
-### Evaluation
-How do we evaluate the quality of our encoded and predicted representations?
-
-One way to do it is through probing - we can see how well we can extract certain ground truth informations from the learned representations. In this particular setting, we will unroll the JEPA world model recurrently $N$ times into the future through the same process as recurrent JEPA described earlier, conditioned on initial observation $o_0$ and action sequence $u\_0, u\_1, \ldots, u\_{N-1}$ jointnly called $x$, generating predicted representations $\tilde{s}\_1, \tilde{s}\_2, \tilde{s}\_3, \ldots, \tilde{s}\_N$. Then, we will train a 2-layer FC to extract the ground truth agent $y = (y\_1,y\_2)$ coordinates from these predicted representations:
-
-$$
-\begin{align}
-F(x,y)          &= \sum_{n=1}^{N} C[y\_n, \text{Prober}(\tilde{s}\_n)]\\
-C(y, \tilde{y}) &= \lVert y - \tilde{y} \rVert _2^2
-\end{align}
-$$
-
-The smaller the MSE loss on the probing validation dataset, the better our learned representations are at capturing the particular information we care about - in this case the agent location. (We can also probe for other things such as wall or door locations, but we only focus on agent location here).
-
-The evaluation code is already implemented, so you just need to plug in your trained model to run it.
-
-The evaluation script will train the prober on 170k frames of agent trajectories loaded from folder `/scratch/DL24FA/probe_normal/train`, and evaluate it on validation sets to report the mean-squared error between probed and true global agent coordinates. There will be two *known* validation sets loaded from folders `/scratch/DL24FA/probe_normal/val` and `/scratch/DL24FA/probe_wall/val`. The first validation set contains similar trajectories from the training set, while the second consists of trajectories with agent running straight towards the wall and sometimes door, this tests how well your model is able to learn the dynamics of stopping at the wall.
-
-There are two other validation sets that are not released but will be used to test how good your model is for long-horizon predictions, and how well your model generalize to unseen novel layouts (detail: during training we exclude the wall from showing up at certain range of x-axes, we want to see how well your model performs when the wall is placed at those x-axes).
-
-
-### Competition criteria
-Each team will be evaluated on $N=5$ criterias:
-
-1. MSE error on `probe_normal`. **Weight** 1
-2. MSE error on `probe_wall`. **Weight** 1
-3. MSE error on long horizon probing test. **Weight** 1
-4. MSE error on out of domain wall probing test. **Weight** 1
-5. Parameter count of your model (less parameters --> more points). **Weight** 0.25
-
-The teams are first scorded according to each criteria $C\_n$ independently. A particular team's overall score $S$ is the weighted sum of the 5 criteria:
-
-$$
-S = \sum\_{n=1}^N w_nC\_n
-$$
-
-
-## Instructions
-
-### Set Up
-
-1. Follow [instruction](https://colab.research.google.com/drive/1OSj-Iyh9S91m4THjGsjf2wXkjmMnk4dx?usp=sharing) to set up HPC and singularity
-2. Clone repo, `cd` into repo
-3. `pip install -r requirements.txt`
-
-
-### Data set
-The training data can be found in `/scratch/DL24FA/train/states.npy` and `/scratch/DL24FA/train/actions.npy`. States have shape (num_trajectories, trajectory_length, 2, 64, 64). The observation is a two-channel image. 1st channel representing agent, and 2nd channel representing border and walls.
-Actions have shape (num_trajectories, trajectory_length-1, 2), each action is a (delta x, delta y) vector specifying position shift from previous global position of agent. 
-
-Probing train dataset can be found in `/scratch/DL24FA/probe_normal/train`.
-
-Probing val datasets can be found in `/scratch/DL24FA/probe_normal/val` and `/scratch/DL24FA/probe_wall/val`
-
-
-### Training
-Please implement your own training script and model architecture as a part of this existing codebase.
-
-
-### Evaluation
-The probing evaluation is already implemented for you. It's inside `main.py`. You just need to add change some code marked by #TODOs, namely initialize, load your model. You can also change how your model handle forward pass marked by #TODOs inside `evaluator.py`. **DO NOT** change any other parts of `main.py` and `evaluator.py`.
-
-Just run `python main.py` to evaluate your model. 
-
-
-### Submission
-Create the zipped version of following folder for submission:
-
-```
-DL_Final_Proj/    
-├── main.py    
-├── evaluator.py    
-├── ... (other files including your new ones)    
-├── model_weights.pth    
-└── team_name.txt  
+```mermaid
+flowchart LR
+    O[Current observation] --> E[Online visual encoder]
+    E --> Z[Current latent]
+    A[Proposed actions] --> D[MLP / GRU / causal Transformer]
+    Z --> D
+    D --> P[Predicted future latents]
+    F[Future observations<br/>training only] --> T[Frozen EMA target encoder]
+    T --> Y[Target future latents]
+    P --> L[Masked multi-horizon<br/>JEPA + VICReg loss]
+    Y --> L
+    P --> Q[Frozen coordinate / collision probes]
+    Q --> M[Random shooting / CEM MPC]
 ```
 
-Make sure `main.py` is runnable with your trained model, including python command load your model weights. 
+At inference time, the model consumes only current/past observations and a
+proposed action sequence. Future observations never enter recurrent rollout.
 
-team_name.txt contains the name of your team and members' NETIDs.
+## Research snapshot
 
-Upload the zipped file to cloud storage and email the download link to TA wz1232@nyu.edu with subject line **"DL Final Project Submission. {Team Name}"**. The TA should be able to run `wget {link}`, unzip the folder, and run `python main.py` to get validation results. Failing to do so will result in substracted scores or even zero points. 
+The implemented pipeline was exercised on a 204,800-transition training set
+plus seven 10,240-transition validation/OOD/planning splits. A reduced baseline
+matrix completed 16 frozen runs across MLP, GRU, and Transformer families,
+including three matched seeds for the primary capacity baselines.
 
-**Submission deadline is 12/14 11:59PM**. Winners will be picked and asked to present their work on last class day 12/18.
+The strongest conclusion is diagnostic rather than promotional:
+
+| Fixed 8-episode diagnostic | Success | Collision rate | Mean final distance | Mean true progress |
+|---|---:|---:|---:|---:|
+| True-dynamics CEM upper bound | 0.875 | 0.000 | 0.0776 | 0.2945 |
+| Learned MPC v2.1 selected condition | 0.000 | 0.000 | 0.3721 | 0.0000 |
+
+The learned controller's zero collision rate came from selecting zero action,
+not from solving the task. Fixed candidate-ranking tests showed Spearman
+correlations of `-0.058`, `-0.069`, and `0.005` for the GRU, capacity
+Transformer, and research Transformer. The outcome gate therefore blocked the
+expensive full planning rerun.
+
+See the [public result artifact](reports/public_results.json),
+[root-cause analysis](reports/MPC_ROOT_CAUSE_ANALYSIS.md), and
+[MPC v2.1 findings](reports/MPC_V2_1_FINDINGS.md). No checkpoint, dataset, or
+large generated output is stored in Git.
+
+## Quick start
+
+Requirements: Python 3.10+ and PyTorch 2.1+.
+
+```bash
+git clone https://github.com/haoranli623/Action-JEPA-Action-Conditioned-Latent-World-Models.git
+cd Action-JEPA-Action-Conditioned-Latent-World-Models
+python -m pip install -e '.[dev,visualization]'
+PYTHONPATH=src python -m unittest discover -s tests -v
+```
+
+Generate and validate a tiny deterministic fixture:
+
+```bash
+python scripts/generate_dataset.py \
+  --config configs/data/tiny_fixture.json \
+  --output-dir /tmp/action_jepa_m5_fixture
+
+python scripts/validate_dataset.py \
+  --dataset-root /tmp/action_jepa_m5_fixture \
+  --fit-normalization /tmp/action_jepa_m5_fixture/normalization.json
+```
+
+Run the two-step CPU training smoke workflow:
+
+```bash
+PYTHONPATH=src python scripts/train_experiment.py \
+  --config configs/experiments/cpu_smoke_mlp.json
+```
+
+The run writes resolved configuration, provenance, structured metrics, best and
+last checkpoints, and a completion marker under `/tmp/action_jepa_m5_outputs/`.
+
+## Repository map
+
+```text
+src/action_jepa/
+  data/             sharded trajectories, windows, normalization, augmentation
+  envs/             deterministic continuous two-room simulator
+  models/           visual encoder, JEPA wrapper, MLP/GRU/Transformer dynamics
+  losses/           masked prediction, VICReg, collapse diagnostics
+  training/         trainer, EMA, checkpointing, structured logging
+  probes/           feature extraction, coordinate/collision calibration
+  evaluation/       rollout, causality, OOD metrics, aggregation
+  planning/         random shooting, CEM, scoring, correctness gates
+  experiment/       typed configs, provenance, identity, compatibility
+
+configs/            portable data/model/train/experiment definitions
+scripts/            generation, training, evaluation, planning, aggregation
+tests/              deterministic CPU-first regression suite
+docs/               architecture and reproducibility documentation
+reports/            curated findings and lightweight result artifacts
+legacy/             provenance for the original course baseline
+```
+
+## Experiment design
+
+The controlled matrix isolates action conditioning, architecture, rollout
+horizon, teacher forcing versus recurrence, EMA, VICReg, latent capacity,
+augmentation, OOD layout shifts, and planner choice. Confirmatory comparisons
+use matched seeds and retain failed runs rather than silently excluding them.
+
+- [Research specification](PROJECT_SPEC.md)
+- [Experiment matrix](EXPERIMENTS.md)
+- [Milestones](MILESTONES.md)
+- [Configuration contracts](docs/CONFIGURATION.md)
+- [Reproducibility and artifacts](docs/REPRODUCIBILITY.md)
+- [Results schema](docs/RESULTS_SCHEMA.md)
+
+## Current limitations
+
+- The environment is intentionally compact and procedural; conclusions should
+  not be generalized to natural video without further study.
+- Frozen probes expose substantial absolute-coordinate error relative to the
+  doorway and success tolerances.
+- The completed world models do not learn a sufficiently accurate
+  action-conditioned ranking of candidate trajectories for reliable MPC.
+- Large datasets, checkpoints, full logs, and bulky per-step execution outputs
+  are intentionally excluded from the public repository.
+- The next model iteration needs explicit action/state/geometry or
+  planning-ranking supervision before further MPC tuning is justified.
+
+## Project history
+
+The project began as an NYU course prototype and was rebuilt into the modular
+research system under `src/action_jepa/`. The original root-level baseline is
+preserved for provenance at Git commit `f5b0f3b`; new work does not depend on
+those legacy modules.

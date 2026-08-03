@@ -1,0 +1,29 @@
+{
+  "configs": [
+    "configs/generated/baselines/reduced_core/agnostic_mlp_1step-s101.json",
+    "configs/generated/baselines/reduced_core/agnostic_mlp_1step-s202.json",
+    "configs/generated/baselines/reduced_core/agnostic_mlp_1step-s303.json",
+    "configs/generated/baselines/reduced_core/action_mlp_1step-s101.json",
+    "configs/generated/baselines/reduced_core/action_mlp_1step-s202.json",
+    "configs/generated/baselines/reduced_core/action_mlp_1step-s303.json",
+    "configs/generated/baselines/reduced_core/capacity_mlp-s101.json",
+    "configs/generated/baselines/reduced_core/capacity_mlp-s202.json",
+    "configs/generated/baselines/reduced_core/capacity_mlp-s303.json",
+    "configs/generated/baselines/reduced_core/capacity_gru-s101.json",
+    "configs/generated/baselines/reduced_core/capacity_gru-s202.json",
+    "configs/generated/baselines/reduced_core/capacity_gru-s303.json",
+    "configs/generated/baselines/reduced_core/capacity_transformer-s101.json",
+    "configs/generated/baselines/reduced_core/capacity_transformer-s202.json",
+    "configs/generated/baselines/reduced_core/capacity_transformer-s303.json",
+    "configs/generated/baselines/reduced_core/research_transformer-s101.json"
+  ],
+  "schema_version": 1,
+  "selected": {
+    "gru": 0.001,
+    "mlp": 0.0003,
+    "research_transformer": 0.0003,
+    "transformer": 0.0003
+  },
+  "selected_mapping_sha256": "a1ccf8ce78e0dce6fac2a0b9a945575eb2dfdfff3e60fd1915234c4543f78314",
+  "selection_artifact": "reports/baseline_execution/selected_learning_rates.json"
+}

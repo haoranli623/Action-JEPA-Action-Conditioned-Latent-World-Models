@@ -1,0 +1,5 @@
+{
+  "dataset_root": "data/generated/tiny_fixture", "split": "train_in_distribution",
+  "window": {"context_length": 2, "prediction_horizon": 2, "stride": 1, "minimum_episode_length": 3, "horizon_mode": "fixed", "allowed_horizons": [1, 2], "random_start": false, "seed": 7, "augmentation_probabilities": {"identity": 0.25, "horizontal": 0.25, "vertical": 0.25, "rotate_180": 0.25}},
+  "loader": {"batch_size": 2, "num_workers": 0, "seed": 7, "shuffle": true, "drop_last": false, "pin_memory": false, "persistent_workers": false, "sampling_strategy": "uniform_windows"}
+}

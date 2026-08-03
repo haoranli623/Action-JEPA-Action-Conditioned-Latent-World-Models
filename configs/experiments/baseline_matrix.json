@@ -1,0 +1,1 @@
+{"models":["mlp_action_agnostic_one_step","mlp_action_conditioned_one_step","mlp_action_conditioned_multi_step","gru_action_conditioned_one_step","gru_action_conditioned_multi_step"],"seeds":[101,102,103],"base_config":"configs/experiments/cpu_smoke_mlp.json"}

@@ -1,0 +1,1 @@
+{"data":{"prediction_horizon":1,"allowed_horizons":[1]},"training":{"rollout_mode":"recurrent"}}

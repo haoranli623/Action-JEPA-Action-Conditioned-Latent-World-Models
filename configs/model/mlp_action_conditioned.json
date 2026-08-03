@@ -1,0 +1,1 @@
+{"type":"mlp_action_conditioned","hidden_dim":64,"action_embedding_dim":16}

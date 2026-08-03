@@ -1,0 +1,6 @@
+{
+  "dataset_root": "data/generated/local_v1", "split": "val_normal",
+  "normalization_path": "data/generated/local_v1/normalization.json",
+  "window": {"context_length": 4, "prediction_horizon": 8, "stride": 1, "minimum_episode_length": 11, "horizon_mode": "fixed", "allowed_horizons": [8], "random_start": false, "seed": 109, "augmentation_probabilities": {"identity": 1.0}},
+  "loader": {"batch_size": 64, "num_workers": 2, "seed": 109, "shuffle": false, "drop_last": false, "pin_memory": false, "persistent_workers": true, "sampling_strategy": "uniform_windows"}
+}

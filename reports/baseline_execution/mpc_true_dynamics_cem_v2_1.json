@@ -1,0 +1,145 @@
+{
+  "cem": {
+    "action_chunks": 5,
+    "elite_fraction": 0.1,
+    "horizon": 10,
+    "initial_mean": [
+      0.0,
+      0.0
+    ],
+    "initial_std_fraction": 0.75,
+    "iterations": 3,
+    "minimum_std_fraction": 0.05,
+    "population_size": 512
+  },
+  "collision_rate": 0.0,
+  "episodes": [
+    {
+      "collisions": 0,
+      "episode_index": 0,
+      "final_goal_distance": 0.07664746791124344,
+      "initial_goal_distance": 0.5199008584022522,
+      "mean_action_norm": 0.05659525460478934,
+      "near_zero_action_fraction": 0.0,
+      "steps": 11,
+      "success": true,
+      "true_goal_progress": 0.44325339049100876,
+      "wall_clock_seconds": 6.0045692143030465
+    },
+    {
+      "collisions": 0,
+      "episode_index": 1,
+      "final_goal_distance": 0.061547260731458664,
+      "initial_goal_distance": 0.0981379821896553,
+      "mean_action_norm": 0.02305078176273541,
+      "near_zero_action_fraction": 0.18181818181818182,
+      "steps": 11,
+      "success": true,
+      "true_goal_progress": 0.03659072145819664,
+      "wall_clock_seconds": 6.0189925520680845
+    },
+    {
+      "collisions": 0,
+      "episode_index": 2,
+      "final_goal_distance": 0.16578595340251923,
+      "initial_goal_distance": 0.17952987551689148,
+      "mean_action_norm": 0.03319089221622562,
+      "near_zero_action_fraction": 0.09375,
+      "steps": 64,
+      "success": false,
+      "true_goal_progress": 0.013743922114372253,
+      "wall_clock_seconds": 34.83354630135
+    },
+    {
+      "collisions": 0,
+      "episode_index": 3,
+      "final_goal_distance": 0.05724994093179703,
+      "initial_goal_distance": 0.40249505639076233,
+      "mean_action_norm": 0.06399688450619578,
+      "near_zero_action_fraction": 0.0,
+      "steps": 8,
+      "success": true,
+      "true_goal_progress": 0.3452451154589653,
+      "wall_clock_seconds": 4.402979786973447
+    },
+    {
+      "collisions": 0,
+      "episode_index": 4,
+      "final_goal_distance": 0.06667076796293259,
+      "initial_goal_distance": 0.6025872230529785,
+      "mean_action_norm": 0.048013680414961915,
+      "near_zero_action_fraction": 0.0,
+      "steps": 14,
+      "success": true,
+      "true_goal_progress": 0.5359164550900459,
+      "wall_clock_seconds": 7.640056955628097
+    },
+    {
+      "collisions": 0,
+      "episode_index": 5,
+      "final_goal_distance": 0.07704129070043564,
+      "initial_goal_distance": 0.6517419219017029,
+      "mean_action_norm": 0.04271360413986258,
+      "near_zero_action_fraction": 0.0625,
+      "steps": 16,
+      "success": true,
+      "true_goal_progress": 0.5747006312012672,
+      "wall_clock_seconds": 8.744263249915093
+    },
+    {
+      "collisions": 0,
+      "episode_index": 6,
+      "final_goal_distance": 0.06230310723185539,
+      "initial_goal_distance": 0.18503187596797943,
+      "mean_action_norm": 0.034359564539045095,
+      "near_zero_action_fraction": 0.0,
+      "steps": 4,
+      "success": true,
+      "true_goal_progress": 0.12272876873612404,
+      "wall_clock_seconds": 2.1820996911264956
+    },
+    {
+      "collisions": 0,
+      "episode_index": 7,
+      "final_goal_distance": 0.053947240114212036,
+      "initial_goal_distance": 0.33738937973976135,
+      "mean_action_norm": 0.050740098750049416,
+      "near_zero_action_fraction": 0.0,
+      "steps": 11,
+      "success": true,
+      "true_goal_progress": 0.2834421396255493,
+      "wall_clock_seconds": 6.042035095393658
+    }
+  ],
+  "fixed_episode_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "mean_action_norm": 0.044082595116733146,
+  "mean_final_goal_distance": 0.07764912862330675,
+  "mean_true_goal_progress": 0.2944526430219412,
+  "median_final_goal_distance": 0.06448693759739399,
+  "near_zero_action_fraction": 0.06474820143884892,
+  "objective_weights": {
+    "action_magnitude": 0.01,
+    "action_smoothness": 0.05,
+    "collision": 2.0,
+    "final_goal": 1.0,
+    "progress": 0.25
+  },
+  "planning_success": 0.875,
+  "schema_version": 21,
+  "stage": "true_dynamics_cem_upper_bound_v2_1",
+  "total_collisions": 0,
+  "total_steps": 139,
+  "uses_true_collision_cost": true,
+  "uses_true_coordinates": true,
+  "uses_true_dynamics": true,
+  "wall_clock_seconds": 76.01794739393517
+}

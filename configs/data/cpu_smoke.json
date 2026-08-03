@@ -1,0 +1,17 @@
+{
+  "name": "two_rooms_cpu_smoke_v1",
+  "seed": 17,
+  "output_dir": "data/generated/cpu_smoke",
+  "trajectories_per_split": 8,
+  "trajectories_per_shard": 4,
+  "standard_episode_length": 16,
+  "long_episode_length": 40,
+  "train_policy_weights": {"random": 0.5, "collision_seeking": 0.25, "doorway_crossing": 0.25},
+  "environment": {"resolution": [64, 64], "wall_orientation": "vertical", "wall_thickness": 0.025, "agent_radius": 0.025, "max_action_magnitude": 0.12, "episode_length": 16, "seed": 17},
+  "ranges": {
+    "train": {"wall_position": [0.42, 0.58], "doorway_center": [0.35, 0.65], "doorway_width": [0.16, 0.25]},
+    "unseen_wall_position": {"wall_position": [0.68, 0.76], "doorway_center": [0.35, 0.65], "doorway_width": [0.16, 0.25]},
+    "unseen_door_position": {"wall_position": [0.42, 0.58], "doorway_center": [0.72, 0.79], "doorway_width": [0.16, 0.25]},
+    "unseen_door_width": {"wall_position": [0.42, 0.58], "doorway_center": [0.35, 0.65], "doorway_width": [0.30, 0.38]}
+  }
+}

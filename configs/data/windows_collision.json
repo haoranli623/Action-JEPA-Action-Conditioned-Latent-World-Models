@@ -1,0 +1,6 @@
+{
+  "dataset_root": "data/generated/local_v1", "split": "train_in_distribution",
+  "normalization_path": "data/generated/local_v1/normalization.json",
+  "window": {"context_length": 4, "prediction_horizon": 8, "stride": 1, "minimum_episode_length": 11, "horizon_mode": "random", "allowed_horizons": [1, 2, 4, 8], "random_start": false, "seed": 107, "augmentation_probabilities": {"identity": 0.4, "horizontal": 0.2, "vertical": 0.2, "rotate_180": 0.2}},
+  "loader": {"batch_size": 64, "num_workers": 4, "seed": 107, "shuffle": false, "drop_last": true, "pin_memory": true, "persistent_workers": true, "sampling_strategy": "collision_balanced"}
+}

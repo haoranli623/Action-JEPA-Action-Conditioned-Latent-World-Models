@@ -1,0 +1,143 @@
+{
+  "checkpointing": {
+    "output_root": "outputs/baselines",
+    "overwrite": false,
+    "save_best": true,
+    "save_last": true
+  },
+  "data": {
+    "allowed_horizons": [
+      1,
+      5,
+      10,
+      20
+    ],
+    "batch_size": 32,
+    "context_length": 4,
+    "dataset_root": "data/research/baseline_research_v1",
+    "drop_last": false,
+    "normalization_path": "data/research/baseline_research_v1/normalization.json",
+    "num_workers": 4,
+    "prediction_horizon": 20,
+    "split": "train_in_distribution",
+    "stride": 1
+  },
+  "dynamics": {
+    "action_embedding_dim": 32,
+    "dropout": 0.0,
+    "feedforward_multiplier": 4,
+    "hidden_dim": 128,
+    "kind": "gru",
+    "max_horizon": 32,
+    "model_width": 256,
+    "num_heads": 4,
+    "num_layers": 4
+  },
+  "ema": {
+    "base_momentum": 0.99,
+    "final_momentum": 0.999,
+    "total_steps": 20000
+  },
+  "encoder": {
+    "base_channels": 16,
+    "image_resolution": [
+      64,
+      64
+    ],
+    "input_channels": 2,
+    "normalization": "group"
+  },
+  "evaluation": {
+    "horizons": [
+      1,
+      5,
+      10,
+      20
+    ],
+    "splits": [
+      "val_normal",
+      "val_wall_collision",
+      "val_long_horizon",
+      "val_unseen_wall_position",
+      "val_unseen_door_position",
+      "val_unseen_door_width"
+    ],
+    "teacher_forced_diagnostic": true
+  },
+  "experiment": {
+    "name": "tier_a_gru",
+    "seeds": [
+      202
+    ],
+    "tags": [
+      "baseline_research",
+      "lr_frozen",
+      "lr_group=gru",
+      "lr=0.001"
+    ]
+  },
+  "logging": {
+    "jsonl": true,
+    "log_every_steps": 1
+  },
+  "loss": {
+    "covariance_weight": 0.04,
+    "prediction_kind": "mse",
+    "prediction_weight": 1.0,
+    "temporal_discount": 0.95,
+    "variance_threshold": 1.0,
+    "variance_weight": 1.0
+  },
+  "model": {
+    "action_dim": 2,
+    "latent_dim": 128,
+    "name": "tier_a_gru"
+  },
+  "optimizer": {
+    "kind": "adamw",
+    "learning_rate": 0.001,
+    "parameter_groups": [
+      "online_encoder",
+      "dynamics"
+    ],
+    "weight_decay": 0.0001
+  },
+  "probes": {
+    "collision": true,
+    "coordinate": true,
+    "cross_source": true,
+    "epochs": 50,
+    "feature_source": "online_observed",
+    "learning_rate": 0.01,
+    "train_sources": [
+      "online_observed",
+      "target_observed",
+      "recurrent_predicted"
+    ]
+  },
+  "runtime": {
+    "deterministic_algorithms": false,
+    "device": "cuda",
+    "precision": "float32",
+    "seed": 202
+  },
+  "scheduler": {
+    "granularity": "optimizer_step",
+    "kind": "cosine",
+    "total_steps": 20000
+  },
+  "training": {
+    "gradient_accumulation_steps": 4,
+    "gradient_clip": 1.0,
+    "invalid_step_policy": "fail",
+    "max_steps": 20000,
+    "rollout_mode": "recurrent"
+  },
+  "validation": {
+    "best_metric": "total_loss",
+    "drop_last": false,
+    "early_stopping_patience": null,
+    "every_steps": 500,
+    "split": "val_normal"
+  }
+}

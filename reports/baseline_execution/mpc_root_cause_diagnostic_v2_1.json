@@ -1,0 +1,1311 @@
+{
+  "candidate_count": 128,
+  "fixed_episode_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "horizon": 20,
+  "models": [
+    {
+      "action_sensitivity": {
+        "mean_action_pair_latent_separation": 0.08884023865684867,
+        "per_action": {
+          "diagonal": {
+            "cosine_agreement": -0.11533259809948504,
+            "decoded_displacement": 0.1501173758879304,
+            "latent_displacement": 1.3891623467206955,
+            "predicted_collision_risk": 0.45402975007891655,
+            "true_collision": 0.25,
+            "true_displacement": 0.06576186156598851
+          },
+          "negative_x": {
+            "cosine_agreement": -0.135409751906991,
+            "decoded_displacement": 0.15084001841023564,
+            "latent_displacement": 1.388025164604187,
+            "predicted_collision_risk": 0.45374791510403156,
+            "true_collision": 0.25,
+            "true_displacement": 0.06049282103776932
+          },
+          "negative_y": {
+            "cosine_agreement": 0.385936195962131,
+            "decoded_displacement": 0.1640149806626141,
+            "latent_displacement": 1.390206202864647,
+            "predicted_collision_risk": 0.45260727778077126,
+            "true_collision": 0.0,
+            "true_displacement": 0.07999998517334461
+          },
+          "positive_x": {
+            "cosine_agreement": 0.24611567333340645,
+            "decoded_displacement": 0.15749641228467226,
+            "latent_displacement": 1.3890474289655685,
+            "predicted_collision_risk": 0.4534348249435425,
+            "true_collision": 0.375,
+            "true_displacement": 0.0637579932808876
+          },
+          "positive_y": {
+            "cosine_agreement": -0.3718431582674384,
+            "decoded_displacement": 0.14529668912291527,
+            "latent_displacement": 1.391350507736206,
+            "predicted_collision_risk": 0.454289760440588,
+            "true_collision": 0.0,
+            "true_displacement": 0.07999998703598976
+          },
+          "zero": {
+            "cosine_agreement": 0.0,
+            "decoded_displacement": 0.15419598063454032,
+            "latent_displacement": 1.387721762061119,
+            "predicted_collision_risk": 0.45363440178334713,
+            "true_collision": 0.0,
+            "true_displacement": 0.0
+          }
+        }
+      },
+      "candidate_ranking": {
+        "aggregate": {
+          "kendall": -0.03952386811023623,
+          "predicted_safe_but_collides": 0.5094711061507937,
+          "spearman": -0.058107346410913766,
+          "top_10_overlap": 0.0875,
+          "top_1_regret": 0.9523588399670135,
+          "truly_safe_classified_dangerous": 0.38125
+        },
+        "episodes": [
+          {
+            "candidate_count": 128,
+            "episode_index": 0,
+            "kendall": 0.025836614173228346,
+            "predicted_best_true_cost": 1.0851944822080533,
+            "predicted_safe_but_collides": 0.0,
+            "spearman": 0.04955594213514008,
+            "top_10_overlap": 0.1,
+            "top_1_regret": 0.9767057478044914,
+            "true_best_cost": 0.10848873440356192,
+            "truly_safe_classified_dangerous": 1.0,
+            "zero_action_predicted_cost": 1.4608540534973145,
+            "zero_action_true_cost": 0.36762542252093955
+          },
+          {
+            "candidate_count": 128,
+            "episode_index": 1,
+            "kendall": -0.19734251968503938,
+            "predicted_best_true_cost": 0.9498420651452348,
+            "predicted_safe_but_collides": 0.0,
+            "spearman": -0.3012211591283648,
+            "top_10_overlap": 0.0,
+            "top_1_regret": 0.880448032446965,
+            "true_best_cost": 0.06939403269826988,
+            "truly_safe_classified_dangerous": 1.0,
+            "zero_action_predicted_cost": 2.4945640563964844,
+            "zero_action_true_cost": 0.06939403269826988
+          },
+          {
+            "candidate_count": 128,
+            "episode_index": 2,
+            "kendall": -0.1968503937007874,
+            "predicted_best_true_cost": 1.5751022467308653,
+            "predicted_safe_but_collides": 0.0,
+            "spearman": -0.29339292254165905,
+            "top_10_overlap": 0.0,
+            "top_1_regret": 1.4481554543272945,
+            "true_best_cost": 0.12694679240357068,
+            "truly_safe_classified_dangerous": 1.0,
+            "zero_action_predicted_cost": 1.893904685974121,
+            "zero_action_true_cost": 0.12694679240357068
+          },
+          {
+            "candidate_count": 128,
+            "episode_index": 3,
+            "kendall": -0.03764763779527559,
+            "predicted_best_true_cost": 1.3378480931309202,
+            "predicted_safe_but_collides": 0.9609375,
+            "spearman": -0.054139580662882256,
+            "top_10_overlap": 0.1,
+            "top_1_regret": 1.3304031804732699,
+            "true_best_cost": 0.007444912657650427,
+            "truly_safe_classified_dangerous": 0.0,
+            "zero_action_predicted_cost": 3.690082550048828,
+            "zero_action_true_cost": 0.2846069837679699
+          },
+          {
+            "candidate_count": 128,
+            "episode_index": 4,
+            "kendall": 0.058070866141732284,
+            "predicted_best_true_cost": 0.6802376998945528,
+            "predicted_safe_but_collides": 0.8203125,
+            "spearman": 0.08171008057132394,
+            "top_10_overlap": 0.1,
+            "top_1_regret": 0.6445451150563482,
+            "true_best_cost": 0.03569258483820467,
+            "truly_safe_classified_dangerous": 0.0,
+            "zero_action_predicted_cost": 1.9702701568603516,
+            "zero_action_true_cost": 0.4260935116771318
+          },
+          {
+            "candidate_count": 128,
+            "episode_index": 5,
+            "kendall": -0.1309055118110236,
+            "predicted_best_true_cost": 0.515742083714758,
+            "predicted_safe_but_collides": 0.765625,
+            "spearman": -0.18669886467679914,
+            "top_10_overlap": 0.1,
+            "top_1_regret": 0.4700598089359581,
+            "true_best_cost": 0.045682274778799964,
+            "truly_safe_classified_dangerous": 0.0,
+            "zero_action_predicted_cost": 5.305487155914307,
+            "zero_action_true_cost": 0.46085113256024735
+          },
+          {
+            "candidate_count": 128,
+            "episode_index": 6,
+            "kendall": 0.0688976377952756,
+            "predicted_best_true_cost": 1.1056385544085754,
+            "predicted_safe_but_collides": 0.6796875,
+            "spearman": 0.09942661600439479,
+            "top_10_overlap": 0.3,
+            "top_1_regret": 1.0334414145388,
+            "true_best_cost": 0.07219713986977529,
+            "truly_safe_classified_dangerous": 0.0,
+            "zero_action_predicted_cost": 1.423388123512268,
+            "zero_action_true_cost": 0.1308372942326264
+          },
+          {
+            "candidate_count": 128,
+            "episode_index": 7,
+            "kendall": 0.09375,
+            "predicted_best_true_cost": 1.07368228446729,
+            "predicted_safe_but_collides": 0.8492063492063492,
+            "spearman": 0.13990111701153635,
+            "top_10_overlap": 0.0,
+            "top_1_regret": 0.8351119661529816,
+            "true_best_cost": 0.23857031831430842,
+            "truly_safe_classified_dangerous": 0.05,
+            "zero_action_predicted_cost": 2.2006068229675293,
+            "zero_action_true_cost": 0.23857031831430842
+          }
+        ]
+      },
+      "model_name": "capacity_gru",
+      "probe_only_true_trajectories": {
+        "collision": {
+          "auprc": 0.5960467283844602,
+          "auroc": 0.7465,
+          "count": 1000,
+          "expected_calibration_error_10_bin": 0.1855839528143406,
+          "false_negative_rate": 0.25,
+          "false_positive_rate": 0.25,
+          "histogram": [
+            {
+              "count": 0,
+              "high": 0.1,
+              "low": 0.0,
+              "mean_probability": null,
+              "positive_rate": null
+            },
+            {
+              "count": 0,
+              "high": 0.2,
+              "low": 0.1,
+              "mean_probability": null,
+              "positive_rate": null
+            },
+            {
+              "count": 125,
+              "high": 0.30000000000000004,
+              "low": 0.2,
+              "mean_probability": 0.23502609133720398,
+              "positive_rate": 0.0
+            },
+            {
+              "count": 0,
+              "high": 0.4,
+              "low": 0.30000000000000004,
+              "mean_probability": null,
+              "positive_rate": null
+            },
+            {
+              "count": 375,
+              "high": 0.5,
+              "low": 0.4,
+              "mean_probability": 0.46169060468673706,
+              "positive_rate": 0.3333333333333333
+            },
+            {
+              "count": 500,
+              "high": 0.6000000000000001,
+              "low": 0.5,
+              "mean_probability": 0.5338565707206726,
+              "positive_rate": 0.75
+            },
+            {
+              "count": 0,
+              "high": 0.7000000000000001,
+              "low": 0.6000000000000001,
+              "mean_probability": null,
+              "positive_rate": null
+            },
+            {
+              "count": 0,
+              "high": 0.8,
+              "low": 0.7000000000000001,
+              "mean_probability": null,
+              "positive_rate": null
+            },
+            {
+              "count": 0,
+              "high": 0.9,
+              "low": 0.8,
+              "mean_probability": null,
+              "positive_rate": null
+            },
+            {
+              "count": 0,
+              "high": 1.0,
+              "low": 0.9,
+              "mean_probability": null,
+              "positive_rate": null
+            }
+          ],
+          "mean_collision_probability": 0.5100247859954834,
+          "mean_noncollision_probability": 0.4288562834262848,
+          "positive_rate": 0.5,
+          "precision": 0.75,
+          "recall": 0.75
+        },
+        "coordinate": {
+          "by_region": {
+            "near_doorway": {
+              "count": 130,
+              "mean": 0.09794136939140466
+            },
+            "near_wall": {
+              "count": 505,
+              "mean": 0.34638745581159497
+            },
+            "room_0": {
+              "count": 499,
+              "mean": 0.2687471920180177
+            },
+            "room_1": {
+              "count": 501,
+              "mean": 0.4946234288984192
+            }
+          },
+          "mean": 0.38191118836402893,
+          "median": 0.3215341567993164,
+          "p90": 0.9938145279884338
+        }
+      },
+      "recurrent_rollout": {
+        "by_motion_category": {
+          "actual_collision": {
+            "count": 80,
+            "mean_coordinate_error": 0.7283352689817548
+          },
+          "approaching_wall": {
+            "count": 1,
+            "mean_coordinate_error": 0.5439444780349731
+          },
+          "doorway_passage_attempt": {
+            "count": 9,
+            "mean_coordinate_error": 0.4032869206534492
+          },
+          "open_space": {
+            "count": 68,
+            "mean_coordinate_error": 0.7834915170062553
+          },
+          "parallel_to_wall": {
+            "count": 2,
+            "mean_coordinate_error": 0.27737632393836975
+          }
+        },
+        "per_horizon": {
+          "1": {
+            "mean_coordinate_error": 0.4320219084620476,
+            "mean_predicted_collision_risk": 0.45420435816049576
+          },
+          "10": {
+            "mean_coordinate_error": 0.38666735612787306,
+            "mean_predicted_collision_risk": 0.44794206507503986
+          },
+          "11": {
+            "mean_coordinate_error": 0.3950074450112879,
+            "mean_predicted_collision_risk": 0.44616189412772655
+          },
+          "12": {
+            "mean_coordinate_error": 0.4093634597957134,
+            "mean_predicted_collision_risk": 0.44317056611180305
+          },
+          "13": {
+            "mean_coordinate_error": 0.4271852346137166,
+            "mean_predicted_collision_risk": 0.4380295714363456
+          },
+          "14": {
+            "mean_coordinate_error": 0.45194028317928314,
+            "mean_predicted_collision_risk": 0.4293087115511298
+          },
+          "15": {
+            "mean_coordinate_error": 0.5002368055284023,
+            "mean_predicted_collision_risk": 0.4158291956409812
+          },
+          "16": {
+            "mean_coordinate_error": 0.6253833901137114,
+            "mean_predicted_collision_risk": 0.40408994257450104
+          },
+          "17": {
+            "mean_coordinate_error": 0.8349091000854969,
+            "mean_predicted_collision_risk": 0.4518979173153639
+          },
+          "18": {
+            "mean_coordinate_error": 1.0676808506250381,
+            "mean_predicted_collision_risk": 0.49712681863456964
+          },
+          "19": {
+            "mean_coordinate_error": 3.1833291836082935,
+            "mean_predicted_collision_risk": 0.5441269025905058
+          },
+          "2": {
+            "mean_coordinate_error": 0.42670864053070545,
+            "mean_predicted_collision_risk": 0.45369959250092506
+          },
+          "20": {
+            "mean_coordinate_error": 2.6454039737582207,
+            "mean_predicted_collision_risk": 0.4003164907025649
+          },
+          "3": {
+            "mean_coordinate_error": 0.41644392907619476,
+            "mean_predicted_collision_risk": 0.4530505631119013
+          },
+          "4": {
+            "mean_coordinate_error": 0.40628696978092194,
+            "mean_predicted_collision_risk": 0.45237848348915577
+          },
+          "5": {
+            "mean_coordinate_error": 0.3952777311205864,
+            "mean_predicted_collision_risk": 0.4517346788197756
+          },
+          "6": {
+            "mean_coordinate_error": 0.38597043231129646,
+            "mean_predicted_collision_risk": 0.45112220756709576
+          },
+          "7": {
+            "mean_coordinate_error": 0.37962301913648844,
+            "mean_predicted_collision_risk": 0.4505204875022173
+          },
+          "8": {
+            "mean_coordinate_error": 0.38063774537295103,
+            "mean_predicted_collision_risk": 0.44986499659717083
+          },
+          "9": {
+            "mean_coordinate_error": 0.38398805260658264,
+            "mean_predicted_collision_risk": 0.4490659236907959
+          }
+        }
+      },
+      "run_id": "ec9fdf71fa24-s101",
+      "seed": 101,
+      "semantic_audit": {
+        "cem_action_norm_limit": 0.08,
+        "cem_clips_candidate_norm": true,
+        "collision_target": "transition_ending_at_represented_state",
+        "configured_but_unapplied_action_normalization": {
+          "mean": [
+            2.1456490939826822e-05,
+            0.00014043557028706817
+          ],
+          "path": "data/research/baseline_research_v1/normalization.json",
+          "raw_limit_in_normalized_axis_units": [
+            1.6739192433246626,
+            2.321606120665691
+          ],
+          "std": [
+            0.047792030779876586,
+            0.03445890294993753
+          ]
+        },
+        "coordinate_inverse_normalization_required": false,
+        "coordinate_target": "absolute_world_xy",
+        "effective_checkpoint_action_convention": "raw_environment_command",
+        "elite_selection": "lowest_cost",
+        "environment_action_norm_limit": 0.08,
+        "environment_clips_action_norm": true,
+        "execution": "first_action_then_replan",
+        "model_mode_during_planning": "eval_no_grad",
+        "objective_direction": "minimize",
+        "planning_action_convention": "raw_environment_command",
+        "planning_matches_effective_checkpoint_convention": true,
+        "training_window_receives_normalization": false
+      },
+      "wall_clock_seconds": 2.0931559642776847
+    },
+    {
+      "action_sensitivity": {
+        "mean_action_pair_latent_separation": 0.04553120639175177,
+        "per_action": {
+          "diagonal": {
+            "cosine_agreement": -0.020244650542736053,
+            "decoded_displacement": 0.08151033474132419,
+            "latent_displacement": 3.160124331712723,
+            "predicted_collision_risk": 0.46906565874814987,
+            "true_collision": 0.25,
+            "true_displacement": 0.06576186156598851
+          },
+          "negative_x": {
+            "cosine_agreement": 0.0869580376893282,
+            "decoded_displacement": 0.0821622849907726,
+            "latent_displacement": 3.1583151519298553,
+            "predicted_collision_risk": 0.46980714425444603,
+            "true_collision": 0.25,
+            "true_displacement": 0.06049282103776932
+          },
+          "negative_y": {
+            "cosine_agreement": -0.020571663975715637,
+            "decoded_displacement": 0.08195600751787424,
+            "latent_displacement": 3.162136197090149,
+            "predicted_collision_risk": 0.4684828110039234,
+            "true_collision": 0.0,
+            "true_displacement": 0.07999998517334461
+          },
+          "positive_x": {
+            "cosine_agreement": -0.046254489570856094,
+            "decoded_displacement": 0.08150116726756096,
+            "latent_displacement": 3.1620067954063416,
+            "predicted_collision_risk": 0.4684108532965183,
+            "true_collision": 0.375,
+            "true_displacement": 0.0637579932808876
+          },
+          "positive_y": {
+            "cosine_agreement": 0.03130311518907547,
+            "decoded_displacement": 0.08171020774170756,
+            "latent_displacement": 3.1583584547042847,
+            "predicted_collision_risk": 0.4697445370256901,
+            "true_collision": 0.0,
+            "true_displacement": 0.07999998703598976
+          },
+          "zero": {
+            "cosine_agreement": 0.0,
+            "decoded_displacement": 0.08182979165576398,
+            "latent_displacement": 3.159986436367035,
+            "predicted_collision_risk": 0.4691064991056919,
+            "true_collision": 0.0,
+            "true_displacement": 0.0
+          }
+        }
+      },
+      "candidate_ranking": {
+        "aggregate": {
+          "kendall": -0.04740088167222544,
+          "predicted_safe_but_collides": 0.6206498579545454,
+          "spearman": -0.06948060680278337,
+          "top_10_overlap": 0.125,
+          "top_1_regret": 0.17506358727636534,
+          "truly_safe_classified_dangerous": 0.29605263157894735
+        },
+        "episodes": [
+          {
+            "candidate_count": 128,
+            "episode_index": 0,
+            "kendall": -0.035679133858267716,
+            "predicted_best_true_cost": 0.36762542252093955,
+            "predicted_safe_but_collides": 0.8636363636363636,
+            "spearman": -0.06960149240065922,
+            "top_10_overlap": 0.1,
+            "top_1_regret": 0.2591366881173776,
+            "true_best_cost": 0.10848873440356192,
+            "truly_safe_classified_dangerous": 0.3684210526315789,
+            "zero_action_predicted_cost": 1.322422981262207,
+            "zero_action_true_cost": 0.36762542252093955
+          },
+          {
+            "candidate_count": 128,
+            "episode_index": 1,
+            "kendall": -0.18036417322834647,
+            "predicted_best_true_cost": 0.06939403269826988,
+            "predicted_safe_but_collides": 0.875,
+            "spearman": -0.25251785387291703,
+            "top_10_overlap": 0.1,
+            "top_1_regret": 0.0,
+            "true_best_cost": 0.06939403269826988,
+            "truly_safe_classified_dangerous": 0.0,
+            "zero_action_predicted_cost": 1.1135412454605103,
+            "zero_action_true_cost": 0.06939403269826988
+          },
+          {
+            "candidate_count": 128,
+            "episode_index": 2,
+            "kendall": -0.17593503937007873,
+            "predicted_best_true_cost": 0.12694679240357068,
+            "predicted_safe_but_collides": 0.0,
+            "spearman": -0.25608290606116096,
+            "top_10_overlap": 0.1,
+            "top_1_regret": 0.0,
+            "true_best_cost": 0.12694679240357068,
+            "truly_safe_classified_dangerous": 1.0,
+            "zero_action_predicted_cost": 1.5300214290618896,
+            "zero_action_true_cost": 0.12694679240357068
+          },
+          {
+            "candidate_count": 128,
+            "episode_index": 3,
+            "kendall": 0.0718503937007874,
+            "predicted_best_true_cost": 0.2846069837679699,
+            "predicted_safe_but_collides": 0.9609375,
+            "spearman": 0.10304316974913018,
+            "top_10_overlap": 0.1,
+            "top_1_regret": 0.2771620711103195,
+            "true_best_cost": 0.007444912657650427,
+            "truly_safe_classified_dangerous": 0.0,
+            "zero_action_predicted_cost": 1.2320616245269775,
+            "zero_action_true_cost": 0.2846069837679699
+          },
+          {
+            "candidate_count": 128,
+            "episode_index": 4,
+            "kendall": -0.09746492739355156,
+            "predicted_best_true_cost": 0.4260935116771318,
+            "predicted_safe_but_collides": 0.8203125,
+            "spearman": -0.1383274583409632,
+            "top_10_overlap": 0.2,
+            "top_1_regret": 0.39040092683892713,
+            "true_best_cost": 0.03569258483820467,
+            "truly_safe_classified_dangerous": 0.0,
+            "zero_action_predicted_cost": 1.1161911487579346,
+            "zero_action_true_cost": 0.4260935116771318
+          },
+          {
+            "candidate_count": 128,
+            "episode_index": 5,
+            "kendall": -0.07627952755905512,
+            "predicted_best_true_cost": 0.46085113256024735,
+            "predicted_safe_but_collides": 0.765625,
+            "spearman": -0.11197582860281999,
+            "top_10_overlap": 0.0,
+            "top_1_regret": 0.4151688577814474,
+            "true_best_cost": 0.045682274778799964,
+            "truly_safe_classified_dangerous": 0.0,
+            "zero_action_predicted_cost": 1.0936200618743896,
+            "zero_action_true_cost": 0.46085113256024735
+          },
+          {
+            "candidate_count": 128,
+            "episode_index": 6,
+            "kendall": 0.15649606299212598,
+            "predicted_best_true_cost": 0.1308372942326264,
+            "predicted_safe_but_collides": 0.6796875,
+            "spearman": 0.23065258194469873,
+            "top_10_overlap": 0.3,
+            "top_1_regret": 0.058640154362851124,
+            "true_best_cost": 0.07219713986977529,
+            "truly_safe_classified_dangerous": 0.0,
+            "zero_action_predicted_cost": 1.0612163543701172,
+            "zero_action_true_cost": 0.1308372942326264
+          },
+          {
+            "candidate_count": 128,
+            "episode_index": 7,
+            "kendall": -0.041830708661417325,
+            "predicted_best_true_cost": 0.23857031831430842,
+            "predicted_safe_but_collides": 0.0,
+            "spearman": -0.061035066837575536,
+            "top_10_overlap": 0.1,
+            "top_1_regret": 0.0,
+            "true_best_cost": 0.23857031831430842,
+            "truly_safe_classified_dangerous": 1.0,
+            "zero_action_predicted_cost": 1.3041983842849731,
+            "zero_action_true_cost": 0.23857031831430842
+          }
+        ]
+      },
+      "model_name": "capacity_transformer",
+      "probe_only_true_trajectories": {
+        "collision": {
+          "auprc": 0.9091374322544025,
+          "auroc": 0.8755,
+          "count": 1000,
+          "expected_calibration_error_10_bin": 0.11783110669255256,
+          "false_negative_rate": 0.75,
+          "false_positive_rate": 0.0,
+          "histogram": [
+            {
+              "count": 0,
+              "high": 0.1,
+              "low": 0.0,
+              "mean_probability": null,
+              "positive_rate": null
+            },
+            {
+              "count": 0,
+              "high": 0.2,
+              "low": 0.1,
+              "mean_probability": null,
+              "positive_rate": null
+            },
+            {
+              "count": 125,
+              "high": 0.30000000000000004,
+              "low": 0.2,
+              "mean_probability": 0.27140024304389954,
+              "positive_rate": 0.0
+            },
+            {
+              "count": 2,
+              "high": 0.4,
+              "low": 0.30000000000000004,
+              "mean_probability": 0.3759494423866272,
+              "positive_rate": 0.0
+            },
+            {
+              "count": 748,
+              "high": 0.5,
+              "low": 0.4,
+              "mean_probability": 0.45587408542633057,
+              "positive_rate": 0.5013368983957219
+            },
+            {
+              "count": 0,
+              "high": 0.6000000000000001,
+              "low": 0.5,
+              "mean_probability": null,
+              "positive_rate": null
+            },
+            {
+              "count": 125,
+              "high": 0.7000000000000001,
+              "low": 0.6000000000000001,
+              "mean_probability": 0.6068160533905029,
+              "positive_rate": 1.0
+            },
+            {
+              "count": 0,
+              "high": 0.8,
+              "low": 0.7000000000000001,
+              "mean_probability": null,
+              "positive_rate": null
+            },
+            {
+              "count": 0,
+              "high": 0.9,
+              "low": 0.8,
+              "mean_probability": null,
+              "positive_rate": null
+            },
+            {
+              "count": 0,
+              "high": 1.0,
+              "low": 0.9,
+              "mean_probability": null,
+              "positive_rate": null
+            }
+          ],
+          "mean_collision_probability": 0.5029035806655884,
+          "mean_noncollision_probability": 0.4001418948173523,
+          "positive_rate": 0.5,
+          "precision": 1.0,
+          "recall": 0.25
+        },
+        "coordinate": {
+          "by_region": {
+            "near_doorway": {
+              "count": 130,
+              "mean": 0.14476783252679384
+            },
+            "near_wall": {
+              "count": 505,
+              "mean": 0.28213252774854697
+            },
+            "room_0": {
+              "count": 499,
+              "mean": 0.23052495020723535
+            },
+            "room_1": {
+              "count": 501,
+              "mean": 0.3300641218047894
+            }
+          },
+          "mean": 0.2803941071033478,
+          "median": 0.2311195582151413,
+          "p90": 0.5047438740730286
+        }
+      },
+      "recurrent_rollout": {
+        "by_motion_category": {
+          "actual_collision": {
+            "count": 80,
+            "mean_coordinate_error": 0.2509250469505787
+          },
+          "approaching_wall": {
+            "count": 1,
+            "mean_coordinate_error": 0.2740776836872101
+          },
+          "doorway_passage_attempt": {
+            "count": 9,
+            "mean_coordinate_error": 0.20725928246974945
+          },
+          "open_space": {
+            "count": 68,
+            "mean_coordinate_error": 0.33028921419206786
+          },
+          "parallel_to_wall": {
+            "count": 2,
+            "mean_coordinate_error": 0.3744293600320816
+          }
+        },
+        "per_horizon": {
+          "1": {
+            "mean_coordinate_error": 0.316100406460464,
+            "mean_predicted_collision_risk": 0.46883611008524895
+          },
+          "10": {
+            "mean_coordinate_error": 0.2869492657482624,
+            "mean_predicted_collision_risk": 0.4723355360329151
+          },
+          "11": {
+            "mean_coordinate_error": 0.28537531569600105,
+            "mean_predicted_collision_risk": 0.4611371271312237
+          },
+          "12": {
+            "mean_coordinate_error": 0.2878227923065424,
+            "mean_predicted_collision_risk": 0.48785847052931786
+          },
+          "13": {
+            "mean_coordinate_error": 0.2876074193045497,
+            "mean_predicted_collision_risk": 0.4880709536373615
+          },
+          "14": {
+            "mean_coordinate_error": 0.2844455800950527,
+            "mean_predicted_collision_risk": 0.48117826506495476
+          },
+          "15": {
+            "mean_coordinate_error": 0.2895121108740568,
+            "mean_predicted_collision_risk": 0.4737553521990776
+          },
+          "16": {
+            "mean_coordinate_error": 0.28536934219300747,
+            "mean_predicted_collision_risk": 0.47573695331811905
+          },
+          "17": {
+            "mean_coordinate_error": 0.2903788583353162,
+            "mean_predicted_collision_risk": 0.465462327003479
+          },
+          "18": {
+            "mean_coordinate_error": 0.2880929596722126,
+            "mean_predicted_collision_risk": 0.4727074205875397
+          },
+          "19": {
+            "mean_coordinate_error": 0.28662278316915035,
+            "mean_predicted_collision_risk": 0.47028176859021187
+          },
+          "2": {
+            "mean_coordinate_error": 0.30163032840937376,
+            "mean_predicted_collision_risk": 0.4780447706580162
+          },
+          "20": {
+            "mean_coordinate_error": 0.28662190679460764,
+            "mean_predicted_collision_risk": 0.48698313906788826
+          },
+          "3": {
+            "mean_coordinate_error": 0.28422300051897764,
+            "mean_predicted_collision_risk": 0.4754323922097683
+          },
+          "4": {
+            "mean_coordinate_error": 0.26729125529527664,
+            "mean_predicted_collision_risk": 0.48920838534832
+          },
+          "5": {
+            "mean_coordinate_error": 0.2543674083426595,
+            "mean_predicted_collision_risk": 0.48648715019226074
+          },
+          "6": {
+            "mean_coordinate_error": 0.2573028076440096,
+            "mean_predicted_collision_risk": 0.46956003084778786
+          },
+          "7": {
+            "mean_coordinate_error": 0.26839735452085733,
+            "mean_predicted_collision_risk": 0.47411754727363586
+          },
+          "8": {
+            "mean_coordinate_error": 0.28281522542238235,
+            "mean_predicted_collision_risk": 0.48468148708343506
+          },
+          "9": {
+            "mean_coordinate_error": 0.2868164125829935,
+            "mean_predicted_collision_risk": 0.475226204842329
+          }
+        }
+      },
+      "run_id": "7a87962db926-s101",
+      "seed": 101,
+      "semantic_audit": {
+        "cem_action_norm_limit": 0.08,
+        "cem_clips_candidate_norm": true,
+        "collision_target": "transition_ending_at_represented_state",
+        "configured_but_unapplied_action_normalization": {
+          "mean": [
+            2.1456490939826822e-05,
+            0.00014043557028706817
+          ],
+          "path": "data/research/baseline_research_v1/normalization.json",
+          "raw_limit_in_normalized_axis_units": [
+            1.6739192433246626,
+            2.321606120665691
+          ],
+          "std": [
+            0.047792030779876586,
+            0.03445890294993753
+          ]
+        },
+        "coordinate_inverse_normalization_required": false,
+        "coordinate_target": "absolute_world_xy",
+        "effective_checkpoint_action_convention": "raw_environment_command",
+        "elite_selection": "lowest_cost",
+        "environment_action_norm_limit": 0.08,
+        "environment_clips_action_norm": true,
+        "execution": "first_action_then_replan",
+        "model_mode_during_planning": "eval_no_grad",
+        "objective_direction": "minimize",
+        "planning_action_convention": "raw_environment_command",
+        "planning_matches_effective_checkpoint_convention": true,
+        "training_window_receives_normalization": false
+      },
+      "wall_clock_seconds": 2.5918192602694035
+    },
+    {
+      "action_sensitivity": {
+        "mean_action_pair_latent_separation": 0.022848062845878304,
+        "per_action": {
+          "diagonal": {
+            "cosine_agreement": -0.23342452431097627,
+            "decoded_displacement": 0.10197705216705799,
+            "latent_displacement": 5.75397664308548,
+            "predicted_collision_risk": 0.4845140129327774,
+            "true_collision": 0.25,
+            "true_displacement": 0.06576186156598851
+          },
+          "negative_x": {
+            "cosine_agreement": 0.08812141045928001,
+            "decoded_displacement": 0.10190714430063963,
+            "latent_displacement": 5.754789590835571,
+            "predicted_collision_risk": 0.48450589552521706,
+            "true_collision": 0.25,
+            "true_displacement": 0.06049282103776932
+          },
+          "negative_y": {
+            "cosine_agreement": 0.1467438581166789,
+            "decoded_displacement": 0.10191791760735214,
+            "latent_displacement": 5.7547876834869385,
+            "predicted_collision_risk": 0.4845932349562645,
+            "true_collision": 0.0,
+            "true_displacement": 0.07999998517334461
+          },
+          "positive_x": {
+            "cosine_agreement": -0.17888585478067398,
+            "decoded_displacement": 0.10197074874304235,
+            "latent_displacement": 5.754128575325012,
+            "predicted_collision_risk": 0.48456474393606186,
+            "true_collision": 0.375,
+            "true_displacement": 0.0637579932808876
+          },
+          "positive_y": {
+            "cosine_agreement": -0.15302236852585338,
+            "decoded_displacement": 0.10196115495637059,
+            "latent_displacement": 5.754109859466553,
+            "predicted_collision_risk": 0.4844765067100525,
+            "true_collision": 0.0,
+            "true_displacement": 0.07999998703598976
+          },
+          "zero": {
+            "cosine_agreement": 0.0,
+            "decoded_displacement": 0.10193879366852343,
+            "latent_displacement": 5.754416584968567,
+            "predicted_collision_risk": 0.48453596234321594,
+            "true_collision": 0.0,
+            "true_displacement": 0.0
+          }
+        }
+      },
+      "candidate_ranking": {
+        "aggregate": {
+          "kendall": 0.0029531987098996328,
+          "predicted_safe_but_collides": 0.4208984375,
+          "spearman": 0.005386919749130192,
+          "top_10_overlap": 0.16250000000000003,
+          "top_1_regret": 0.17506358727636534,
+          "truly_safe_classified_dangerous": 0.5
+        },
+        "episodes": [
+          {
+            "candidate_count": 128,
+            "episode_index": 0,
+            "kendall": -0.015626922603666788,
+            "predicted_best_true_cost": 0.36762542252093955,
+            "predicted_safe_but_collides": 0.8515625,
+            "spearman": -0.022929637429042297,
+            "top_10_overlap": 0.2,
+            "top_1_regret": 0.2591366881173776,
+            "true_best_cost": 0.10848873440356192,
+            "truly_safe_classified_dangerous": 0.0,
+            "zero_action_predicted_cost": 1.0358972549438477,
+            "zero_action_true_cost": 0.36762542252093955
+          },
+          {
+            "candidate_count": 128,
+            "episode_index": 1,
+            "kendall": 0.0004921259842519685,
+            "predicted_best_true_cost": 0.06939403269826988,
+            "predicted_safe_but_collides": 0.875,
+            "spearman": 0.005842565464200695,
+            "top_10_overlap": 0.2,
+            "top_1_regret": 0.0,
+            "true_best_cost": 0.06939403269826988,
+            "truly_safe_classified_dangerous": 0.0,
+            "zero_action_predicted_cost": 1.0195693969726562,
+            "zero_action_true_cost": 0.06939403269826988
+          },
+          {
+            "candidate_count": 128,
+            "episode_index": 2,
+            "kendall": 0.046505905511811024,
+            "predicted_best_true_cost": 0.12694679240357068,
+            "predicted_safe_but_collides": 0.0,
+            "spearman": 0.06067455594213514,
+            "top_10_overlap": 0.2,
+            "top_1_regret": 0.0,
+            "true_best_cost": 0.12694679240357068,
+            "truly_safe_classified_dangerous": 1.0,
+            "zero_action_predicted_cost": 1.8673286437988281,
+            "zero_action_true_cost": 0.12694679240357068
+          },
+          {
+            "candidate_count": 128,
+            "episode_index": 3,
+            "kendall": 0.010088582677165354,
+            "predicted_best_true_cost": 0.2846069837679699,
+            "predicted_safe_but_collides": 0.9609375,
+            "spearman": 0.008022798022340231,
+            "top_10_overlap": 0.1,
+            "top_1_regret": 0.2771620711103195,
+            "true_best_cost": 0.007444912657650427,
+            "truly_safe_classified_dangerous": 0.0,
+            "zero_action_predicted_cost": 1.2535511255264282,
+            "zero_action_true_cost": 0.2846069837679699
+          },
+          {
+            "candidate_count": 128,
+            "episode_index": 4,
+            "kendall": -0.10556102362204725,
+            "predicted_best_true_cost": 0.4260935116771318,
+            "predicted_safe_but_collides": 0.0,
+            "spearman": -0.1465905969602637,
+            "top_10_overlap": 0.2,
+            "top_1_regret": 0.39040092683892713,
+            "true_best_cost": 0.03569258483820467,
+            "truly_safe_classified_dangerous": 1.0,
+            "zero_action_predicted_cost": 1.442002296447754,
+            "zero_action_true_cost": 0.4260935116771318
+          },
+          {
+            "candidate_count": 128,
+            "episode_index": 5,
+            "kendall": -0.05241141732283464,
+            "predicted_best_true_cost": 0.46085113256024735,
+            "predicted_safe_but_collides": 0.0,
+            "spearman": -0.0756615088811573,
+            "top_10_overlap": 0.0,
+            "top_1_regret": 0.4151688577814474,
+            "true_best_cost": 0.045682274778799964,
+            "truly_safe_classified_dangerous": 1.0,
+            "zero_action_predicted_cost": 1.4681980609893799,
+            "zero_action_true_cost": 0.46085113256024735
+          },
+          {
+            "candidate_count": 128,
+            "episode_index": 6,
+            "kendall": 0.09571850393700787,
+            "predicted_best_true_cost": 0.1308372942326264,
+            "predicted_safe_but_collides": 0.6796875,
+            "spearman": 0.14563495696758835,
+            "top_10_overlap": 0.2,
+            "top_1_regret": 0.058640154362851124,
+            "true_best_cost": 0.07219713986977529,
+            "truly_safe_classified_dangerous": 0.0,
+            "zero_action_predicted_cost": 1.5381348133087158,
+            "zero_action_true_cost": 0.1308372942326264
+          },
+          {
+            "candidate_count": 128,
+            "episode_index": 7,
+            "kendall": 0.044419835117509535,
+            "predicted_best_true_cost": 0.23857031831430842,
+            "predicted_safe_but_collides": 0.0,
+            "spearman": 0.06810222486724042,
+            "top_10_overlap": 0.2,
+            "top_1_regret": 0.0,
+            "true_best_cost": 0.23857031831430842,
+            "truly_safe_classified_dangerous": 1.0,
+            "zero_action_predicted_cost": 1.4428040981292725,
+            "zero_action_true_cost": 0.23857031831430842
+          }
+        ]
+      },
+      "model_name": "research_transformer",
+      "probe_only_true_trajectories": {
+        "collision": {
+          "auprc": 0.580609419252604,
+          "auroc": 0.4375,
+          "count": 1000,
+          "expected_calibration_error_10_bin": 0.30963021323084833,
+          "false_negative_rate": 0.75,
+          "false_positive_rate": 0.492,
+          "histogram": [
+            {
+              "count": 0,
+              "high": 0.1,
+              "low": 0.0,
+              "mean_probability": null,
+              "positive_rate": null
+            },
+            {
+              "count": 0,
+              "high": 0.2,
+              "low": 0.1,
+              "mean_probability": null,
+              "positive_rate": null
+            },
+            {
+              "count": 125,
+              "high": 0.30000000000000004,
+              "low": 0.2,
+              "mean_probability": 0.22743913531303406,
+              "positive_rate": 0.0
+            },
+            {
+              "count": 250,
+              "high": 0.4,
+              "low": 0.30000000000000004,
+              "mean_probability": 0.3365266025066376,
+              "positive_rate": 1.0
+            },
+            {
+              "count": 254,
+              "high": 0.5,
+              "low": 0.4,
+              "mean_probability": 0.45664358139038086,
+              "positive_rate": 0.4921259842519685
+            },
+            {
+              "count": 121,
+              "high": 0.6000000000000001,
+              "low": 0.5,
+              "mean_probability": 0.5023388266563416,
+              "positive_rate": 0.0
+            },
+            {
+              "count": 250,
+              "high": 0.7000000000000001,
+              "low": 0.6000000000000001,
+              "mean_probability": 0.6821457743644714,
+              "positive_rate": 0.5
+            },
+            {
+              "count": 0,
+              "high": 0.8,
+              "low": 0.7000000000000001,
+              "mean_probability": null,
+              "positive_rate": null
+            },
+            {
+              "count": 0,
+              "high": 0.9,
+              "low": 0.8,
+              "mean_probability": null,
+              "positive_rate": null
+            },
+            {
+              "count": 0,
+              "high": 1.0,
+              "low": 0.9,
+              "mean_probability": null,
+              "positive_rate": null
+            }
+          ],
+          "mean_collision_probability": 0.44417065382003784,
+          "mean_noncollision_probability": 0.4755663275718689,
+          "positive_rate": 0.5,
+          "precision": 0.33692722371967654,
+          "recall": 0.25
+        },
+        "coordinate": {
+          "by_region": {
+            "near_doorway": {
+              "count": 130,
+              "mean": 0.17930968438203518
+            },
+            "near_wall": {
+              "count": 505,
+              "mean": 0.38739516959332004
+            },
+            "room_0": {
+              "count": 499,
+              "mean": 0.28655131964501973
+            },
+            "room_1": {
+              "count": 501,
+              "mean": 0.4231440170766589
+            }
+          },
+          "mean": 0.35498425364494324,
+          "median": 0.3106403946876526,
+          "p90": 0.8578023314476013
+        }
+      },
+      "recurrent_rollout": {
+        "by_motion_category": {
+          "actual_collision": {
+            "count": 80,
+            "mean_coordinate_error": 0.3341546476818621
+          },
+          "approaching_wall": {
+            "count": 1,
+            "mean_coordinate_error": 0.266611784696579
+          },
+          "doorway_passage_attempt": {
+            "count": 9,
+            "mean_coordinate_error": 0.18353654278649223
+          },
+          "open_space": {
+            "count": 68,
+            "mean_coordinate_error": 0.3330087278257398
+          },
+          "parallel_to_wall": {
+            "count": 2,
+            "mean_coordinate_error": 0.3046930730342865
+          }
+        },
+        "per_horizon": {
+          "1": {
+            "mean_coordinate_error": 0.3086871840059757,
+            "mean_predicted_collision_risk": 0.4845671020448208
+          },
+          "10": {
+            "mean_coordinate_error": 0.3023757375776768,
+            "mean_predicted_collision_risk": 0.4806738756597042
+          },
+          "11": {
+            "mean_coordinate_error": 0.301514258608222,
+            "mean_predicted_collision_risk": 0.4822026900947094
+          },
+          "12": {
+            "mean_coordinate_error": 0.3003522828221321,
+            "mean_predicted_collision_risk": 0.481519129127264
+          },
+          "13": {
+            "mean_coordinate_error": 0.2992680538445711,
+            "mean_predicted_collision_risk": 0.4815291650593281
+          },
+          "14": {
+            "mean_coordinate_error": 0.2974357735365629,
+            "mean_predicted_collision_risk": 0.4849538393318653
+          },
+          "15": {
+            "mean_coordinate_error": 0.2961772680282593,
+            "mean_predicted_collision_risk": 0.4941152222454548
+          },
+          "16": {
+            "mean_coordinate_error": 0.2935751620680094,
+            "mean_predicted_collision_risk": 0.5001498013734818
+          },
+          "17": {
+            "mean_coordinate_error": 0.2897233944386244,
+            "mean_predicted_collision_risk": 0.5266766399145126
+          },
+          "18": {
+            "mean_coordinate_error": 0.3343871599063277,
+            "mean_predicted_collision_risk": 0.555712815374136
+          },
+          "19": {
+            "mean_coordinate_error": 0.56322380900383,
+            "mean_predicted_collision_risk": 0.423771383240819
+          },
+          "2": {
+            "mean_coordinate_error": 0.3043815102428198,
+            "mean_predicted_collision_risk": 0.4828020744025707
+          },
+          "20": {
+            "mean_coordinate_error": 0.5881500951945782,
+            "mean_predicted_collision_risk": 0.47721194103360176
+          },
+          "3": {
+            "mean_coordinate_error": 0.289852861315012,
+            "mean_predicted_collision_risk": 0.4816838391125202
+          },
+          "4": {
+            "mean_coordinate_error": 0.27681252732872963,
+            "mean_predicted_collision_risk": 0.48188572749495506
+          },
+          "5": {
+            "mean_coordinate_error": 0.271641505882144,
+            "mean_predicted_collision_risk": 0.4843301735818386
+          },
+          "6": {
+            "mean_coordinate_error": 0.2761630602180958,
+            "mean_predicted_collision_risk": 0.4844796322286129
+          },
+          "7": {
+            "mean_coordinate_error": 0.28927416540682316,
+            "mean_predicted_collision_risk": 0.48094476386904716
+          },
+          "8": {
+            "mean_coordinate_error": 0.3015494626015425,
+            "mean_predicted_collision_risk": 0.4834144823253155
+          },
+          "9": {
+            "mean_coordinate_error": 0.30355374328792095,
+            "mean_predicted_collision_risk": 0.48328904062509537
+          }
+        }
+      },
+      "run_id": "7b54c2f13325-s101",
+      "seed": 101,
+      "semantic_audit": {
+        "cem_action_norm_limit": 0.08,
+        "cem_clips_candidate_norm": true,
+        "collision_target": "transition_ending_at_represented_state",
+        "configured_but_unapplied_action_normalization": {
+          "mean": [
+            2.1456490939826822e-05,
+            0.00014043557028706817
+          ],
+          "path": "data/research/baseline_research_v1/normalization.json",
+          "raw_limit_in_normalized_axis_units": [
+            1.6739192433246626,
+            2.321606120665691
+          ],
+          "std": [
+            0.047792030779876586,
+            0.03445890294993753
+          ]
+        },
+        "coordinate_inverse_normalization_required": false,
+        "coordinate_target": "absolute_world_xy",
+        "effective_checkpoint_action_convention": "raw_environment_command",
+        "elite_selection": "lowest_cost",
+        "environment_action_norm_limit": 0.08,
+        "environment_clips_action_norm": true,
+        "execution": "first_action_then_replan",
+        "model_mode_during_planning": "eval_no_grad",
+        "objective_direction": "minimize",
+        "planning_action_convention": "raw_environment_command",
+        "planning_matches_effective_checkpoint_convention": true,
+        "training_window_receives_normalization": false
+      },
+      "wall_clock_seconds": 14.084124546963722
+    }
+  ],
+  "schema_version": 21,
+  "stage": "mpc_root_cause_diagnostic_v2_1"
+}

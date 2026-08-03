@@ -1,0 +1,5 @@
+{
+  "dataset_root": "data/generated/cpu_smoke", "split": "train_in_distribution",
+  "window": {"context_length": 4, "prediction_horizon": 4, "stride": 1, "minimum_episode_length": 7, "horizon_mode": "random", "allowed_horizons": [1, 2, 4], "random_start": false, "seed": 17, "augmentation_probabilities": {"identity": 0.4, "horizontal": 0.2, "vertical": 0.2, "rotate_180": 0.2}},
+  "loader": {"batch_size": 4, "num_workers": 0, "seed": 17, "shuffle": true, "drop_last": false, "pin_memory": false, "persistent_workers": false, "sampling_strategy": "uniform_windows"}
+}

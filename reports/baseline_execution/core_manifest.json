@@ -1,0 +1,249 @@
+{
+  "jobs": [
+    {
+      "config": "configs/generated/baselines/core/agnostic_mlp_1step-s101.json",
+      "family": "mlp",
+      "index": 0,
+      "name": "agnostic_mlp_1step",
+      "run_id": "f10a34aefbb5-s101",
+      "seed": 101,
+      "status": "planned"
+    },
+    {
+      "config": "configs/generated/baselines/core/agnostic_mlp_1step-s202.json",
+      "family": "mlp",
+      "index": 1,
+      "name": "agnostic_mlp_1step",
+      "run_id": "f10a34aefbb5-s202",
+      "seed": 202,
+      "status": "planned"
+    },
+    {
+      "config": "configs/generated/baselines/core/agnostic_mlp_1step-s303.json",
+      "family": "mlp",
+      "index": 2,
+      "name": "agnostic_mlp_1step",
+      "run_id": "f10a34aefbb5-s303",
+      "seed": 303,
+      "status": "planned"
+    },
+    {
+      "config": "configs/generated/baselines/core/action_mlp_1step-s101.json",
+      "family": "mlp",
+      "index": 3,
+      "name": "action_mlp_1step",
+      "run_id": "c7c0b1cf204a-s101",
+      "seed": 101,
+      "status": "planned"
+    },
+    {
+      "config": "configs/generated/baselines/core/action_mlp_1step-s202.json",
+      "family": "mlp",
+      "index": 4,
+      "name": "action_mlp_1step",
+      "run_id": "c7c0b1cf204a-s202",
+      "seed": 202,
+      "status": "planned"
+    },
+    {
+      "config": "configs/generated/baselines/core/action_mlp_1step-s303.json",
+      "family": "mlp",
+      "index": 5,
+      "name": "action_mlp_1step",
+      "run_id": "c7c0b1cf204a-s303",
+      "seed": 303,
+      "status": "planned"
+    },
+    {
+      "config": "configs/generated/baselines/core/action_mlp_multi-s101.json",
+      "family": "mlp",
+      "index": 6,
+      "name": "action_mlp_multi",
+      "run_id": "0343c0065402-s101",
+      "seed": 101,
+      "status": "planned"
+    },
+    {
+      "config": "configs/generated/baselines/core/action_mlp_multi-s202.json",
+      "family": "mlp",
+      "index": 7,
+      "name": "action_mlp_multi",
+      "run_id": "0343c0065402-s202",
+      "seed": 202,
+      "status": "planned"
+    },
+    {
+      "config": "configs/generated/baselines/core/action_mlp_multi-s303.json",
+      "family": "mlp",
+      "index": 8,
+      "name": "action_mlp_multi",
+      "run_id": "0343c0065402-s303",
+      "seed": 303,
+      "status": "planned"
+    },
+    {
+      "config": "configs/generated/baselines/core/tier_a_gru-s101.json",
+      "family": "gru",
+      "index": 9,
+      "name": "tier_a_gru",
+      "run_id": "7d595bbc3b03-s101",
+      "seed": 101,
+      "status": "planned"
+    },
+    {
+      "config": "configs/generated/baselines/core/tier_a_gru-s202.json",
+      "family": "gru",
+      "index": 10,
+      "name": "tier_a_gru",
+      "run_id": "7d595bbc3b03-s202",
+      "seed": 202,
+      "status": "planned"
+    },
+    {
+      "config": "configs/generated/baselines/core/tier_a_gru-s303.json",
+      "family": "gru",
+      "index": 11,
+      "name": "tier_a_gru",
+      "run_id": "7d595bbc3b03-s303",
+      "seed": 303,
+      "status": "planned"
+    },
+    {
+      "config": "configs/generated/baselines/core/tier_a_transformer-s101.json",
+      "family": "transformer",
+      "index": 12,
+      "name": "tier_a_transformer",
+      "run_id": "35d257fc9393-s101",
+      "seed": 101,
+      "status": "planned"
+    },
+    {
+      "config": "configs/generated/baselines/core/tier_a_transformer-s202.json",
+      "family": "transformer",
+      "index": 13,
+      "name": "tier_a_transformer",
+      "run_id": "35d257fc9393-s202",
+      "seed": 202,
+      "status": "planned"
+    },
+    {
+      "config": "configs/generated/baselines/core/tier_a_transformer-s303.json",
+      "family": "transformer",
+      "index": 14,
+      "name": "tier_a_transformer",
+      "run_id": "35d257fc9393-s303",
+      "seed": 303,
+      "status": "planned"
+    },
+    {
+      "config": "configs/generated/baselines/core/capacity_mlp-s101.json",
+      "family": "mlp",
+      "index": 15,
+      "name": "capacity_mlp",
+      "run_id": "41d2ae97d6b4-s101",
+      "seed": 101,
+      "status": "planned"
+    },
+    {
+      "config": "configs/generated/baselines/core/capacity_mlp-s202.json",
+      "family": "mlp",
+      "index": 16,
+      "name": "capacity_mlp",
+      "run_id": "41d2ae97d6b4-s202",
+      "seed": 202,
+      "status": "planned"
+    },
+    {
+      "config": "configs/generated/baselines/core/capacity_mlp-s303.json",
+      "family": "mlp",
+      "index": 17,
+      "name": "capacity_mlp",
+      "run_id": "41d2ae97d6b4-s303",
+      "seed": 303,
+      "status": "planned"
+    },
+    {
+      "config": "configs/generated/baselines/core/capacity_gru-s101.json",
+      "family": "gru",
+      "index": 18,
+      "name": "capacity_gru",
+      "run_id": "a267f7bdd01f-s101",
+      "seed": 101,
+      "status": "planned"
+    },
+    {
+      "config": "configs/generated/baselines/core/capacity_gru-s202.json",
+      "family": "gru",
+      "index": 19,
+      "name": "capacity_gru",
+      "run_id": "a267f7bdd01f-s202",
+      "seed": 202,
+      "status": "planned"
+    },
+    {
+      "config": "configs/generated/baselines/core/capacity_gru-s303.json",
+      "family": "gru",
+      "index": 20,
+      "name": "capacity_gru",
+      "run_id": "a267f7bdd01f-s303",
+      "seed": 303,
+      "status": "planned"
+    },
+    {
+      "config": "configs/generated/baselines/core/capacity_transformer-s101.json",
+      "family": "transformer",
+      "index": 21,
+      "name": "capacity_transformer",
+      "run_id": "418990f29f51-s101",
+      "seed": 101,
+      "status": "planned"
+    },
+    {
+      "config": "configs/generated/baselines/core/capacity_transformer-s202.json",
+      "family": "transformer",
+      "index": 22,
+      "name": "capacity_transformer",
+      "run_id": "418990f29f51-s202",
+      "seed": 202,
+      "status": "planned"
+    },
+    {
+      "config": "configs/generated/baselines/core/capacity_transformer-s303.json",
+      "family": "transformer",
+      "index": 23,
+      "name": "capacity_transformer",
+      "run_id": "418990f29f51-s303",
+      "seed": 303,
+      "status": "planned"
+    },
+    {
+      "config": "configs/generated/baselines/core/research_transformer-s101.json",
+      "family": "research_transformer",
+      "index": 24,
+      "name": "research_transformer",
+      "run_id": "2a99f3b7cda6-s101",
+      "seed": 101,
+      "status": "planned"
+    },
+    {
+      "config": "configs/generated/baselines/core/research_transformer-s202.json",
+      "family": "research_transformer",
+      "index": 25,
+      "name": "research_transformer",
+      "run_id": "2a99f3b7cda6-s202",
+      "seed": 202,
+      "status": "planned"
+    },
+    {
+      "config": "configs/generated/baselines/core/research_transformer-s303.json",
+      "family": "research_transformer",
+      "index": 26,
+      "name": "research_transformer",
+      "run_id": "2a99f3b7cda6-s303",
+      "seed": 303,
+      "status": "planned"
+    }
+  ],
+  "schema_version": 1,
+  "stage": "core"
+}

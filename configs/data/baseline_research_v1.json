@@ -1,0 +1,26 @@
+{
+  "name": "two_rooms_baseline_research_v1",
+  "seed": 1001,
+  "output_dir": "data/research/baseline_research_v1",
+  "trajectories_per_split": {
+    "train_in_distribution": 1600,
+    "val_normal": 80,
+    "val_wall_collision": 80,
+    "val_long_horizon": 20,
+    "val_unseen_wall_position": 80,
+    "val_unseen_door_position": 80,
+    "val_unseen_door_width": 80,
+    "val_planning": 80
+  },
+  "trajectories_per_shard": 32,
+  "standard_episode_length": 128,
+  "long_episode_length": 512,
+  "train_policy_weights": {"random": 0.5, "collision_seeking": 0.25, "doorway_crossing": 0.25},
+  "environment": {"resolution": [64, 64], "wall_orientation": "vertical", "wall_thickness": 0.025, "agent_radius": 0.025, "max_action_magnitude": 0.08, "episode_length": 128, "seed": 1001},
+  "ranges": {
+    "train": {"wall_position": [0.38, 0.62], "doorway_center": [0.3, 0.7], "doorway_width": [0.14, 0.26]},
+    "unseen_wall_position": {"wall_position": [0.7, 0.78], "doorway_center": [0.3, 0.7], "doorway_width": [0.14, 0.26]},
+    "unseen_door_position": {"wall_position": [0.38, 0.62], "doorway_center": [0.78, 0.84], "doorway_width": [0.14, 0.26]},
+    "unseen_door_width": {"wall_position": [0.38, 0.62], "doorway_center": [0.3, 0.7], "doorway_width": [0.32, 0.4]}
+  }
+}

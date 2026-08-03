@@ -1,0 +1,1 @@
+{"type":"small_conv","input_channels":2,"latent_dim":32,"base_channels":8,"normalization":"group"}

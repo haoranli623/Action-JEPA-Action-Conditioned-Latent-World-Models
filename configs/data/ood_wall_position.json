@@ -1,0 +1,13 @@
+{
+  "name": "ood_wall_smoke", "seed": 29, "output_dir": "data/generated/ood_wall",
+  "trajectories_per_split": 16, "trajectories_per_shard": 8, "standard_episode_length": 32, "long_episode_length": 64,
+  "train_policy_weights": {"random": 0.5, "collision_seeking": 0.25, "doorway_crossing": 0.25},
+  "splits": ["val_unseen_wall_position"],
+  "environment": {"resolution": [64, 64], "wall_orientation": "vertical", "wall_thickness": 0.025, "agent_radius": 0.025, "max_action_magnitude": 0.1, "episode_length": 32, "seed": 29},
+  "ranges": {
+    "train": {"wall_position": [0.42, 0.58], "doorway_center": [0.35, 0.65], "doorway_width": [0.16, 0.25]},
+    "unseen_wall_position": {"wall_position": [0.68, 0.76], "doorway_center": [0.35, 0.65], "doorway_width": [0.16, 0.25]},
+    "unseen_door_position": {"wall_position": [0.42, 0.58], "doorway_center": [0.72, 0.79], "doorway_width": [0.16, 0.25]},
+    "unseen_door_width": {"wall_position": [0.42, 0.58], "doorway_center": [0.35, 0.65], "doorway_width": [0.3, 0.38]}
+  }
+}

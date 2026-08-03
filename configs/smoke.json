@@ -1,0 +1,8 @@
+{
+  "experiment": "cpu_smoke",
+  "seed": 0,
+  "device": "cpu",
+  "data": {"split": "fixture", "episode_length": 4},
+  "model": {"name": "action_conditioned_mlp", "latent_dim": 16},
+  "train": {"epochs": 1, "batch_size": 2, "horizons": [1, 2]}
+}

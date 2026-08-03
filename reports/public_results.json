@@ -1,0 +1,56 @@
+{
+  "artifact_policy": "Lightweight public summary derived from preserved structured run artifacts; datasets, checkpoints, and full logs are excluded.",
+  "candidate_ranking_h20": {
+    "candidate_count": 128,
+    "episodes": 8,
+    "models": {
+      "capacity_gru": {
+        "kendall": -0.03952386811023623,
+        "spearman": -0.058107346410913766,
+        "top_10_overlap": 0.0875,
+        "top_1_regret": 0.9523588399670135
+      },
+      "capacity_transformer": {
+        "kendall": -0.04740088167222544,
+        "spearman": -0.06948060680278337,
+        "top_10_overlap": 0.125,
+        "top_1_regret": 0.17506358727636534
+      },
+      "research_transformer": {
+        "kendall": 0.0029531987098996328,
+        "spearman": 0.005386919749130192,
+        "top_10_overlap": 0.16250000000000003,
+        "top_1_regret": 0.17506358727636534
+      }
+    }
+  },
+  "dataset": {
+    "train_transitions": 204800,
+    "validation_splits": 7,
+    "validation_transitions_per_split": 10240
+  },
+  "experiment_execution": {
+    "completed_reduced_baseline_runs": 16,
+    "primary_matched_seeds": [101, 202, 303]
+  },
+  "learned_mpc_v2_1_selected": {
+    "collision_rate": 0.0,
+    "episodes": 24,
+    "mean_action_norm": 0.0,
+    "mean_final_goal_distance": 0.37210177164524794,
+    "mean_true_goal_progress": 0.0,
+    "near_zero_action_fraction": 1.0,
+    "planning_success": 0.0,
+    "status": "failed_outcome_gate"
+  },
+  "schema_version": 1,
+  "true_dynamics_cem_upper_bound": {
+    "collision_rate": 0.0,
+    "episodes": 8,
+    "mean_action_norm": 0.044082595116733146,
+    "mean_final_goal_distance": 0.07764912862330675,
+    "mean_true_goal_progress": 0.2944526430219412,
+    "near_zero_action_fraction": 0.06474820143884892,
+    "planning_success": 0.875
+  }
+}

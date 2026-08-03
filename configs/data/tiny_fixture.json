@@ -1,0 +1,43 @@
+{
+  "name": "two_rooms_fixture_v1",
+  "seed": 7,
+  "output_dir": "data/generated/tiny_fixture",
+  "trajectories_per_split": 2,
+  "trajectories_per_shard": 1,
+  "standard_episode_length": 6,
+  "long_episode_length": 12,
+  "train_policy_weights": {"random": 0.5, "collision_seeking": 0.25, "doorway_crossing": 0.25},
+  "environment": {
+    "resolution": [32, 32],
+    "world_bounds": [0.0, 1.0, 0.0, 1.0],
+    "wall_orientation": "vertical",
+    "wall_thickness": 0.03,
+    "agent_radius": 0.025,
+    "max_action_magnitude": 0.15,
+    "episode_length": 6,
+    "boundary_render_thickness": 0.015,
+    "seed": 7
+  },
+  "ranges": {
+    "train": {
+      "wall_position": [0.45, 0.55],
+      "doorway_center": [0.4, 0.6],
+      "doorway_width": [0.18, 0.24]
+    },
+    "unseen_wall_position": {
+      "wall_position": [0.65, 0.72],
+      "doorway_center": [0.4, 0.6],
+      "doorway_width": [0.18, 0.24]
+    },
+    "unseen_door_position": {
+      "wall_position": [0.45, 0.55],
+      "doorway_center": [0.68, 0.76],
+      "doorway_width": [0.18, 0.24]
+    },
+    "unseen_door_width": {
+      "wall_position": [0.45, 0.55],
+      "doorway_center": [0.4, 0.6],
+      "doorway_width": [0.3, 0.36]
+    }
+  }
+}
